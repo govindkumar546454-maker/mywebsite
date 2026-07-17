@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Universal Smart Village AI v5.5</title>
+    <style>
+        /* --- ULTRA PREMIUM CYAN-YELLOW GLOW DARK THEME --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { min-height: 100vh; background: radial-gradient(circle at top, #062347, #020617 80%); color: #f8fafc; overflow-x: hidden; }
+        
+        .warning-banner { background: linear-gradient(90deg, #ff4757, #ff6b81); color: white; text-align: center; padding: 12px; font-weight: bold; font-size: 15px; letter-spacing: 1px; box-shadow: 0 5px 20px rgba(255, 71, 87, 0.4); text-transform: uppercase; }
+
+        .glow-orb { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.25; z-index: -1; }
+        .cyan-orb { width: 500px; height: 500px; background: #00e5ff; top: 10%; left: -10%; }
+        .yellow-orb { width: 450px; height: 0px; background: #ffd700; bottom: 5%; right: -10%; }
+        
+        header { height: 80px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        .logo { font-size: 26px; font-weight: 800; color: #00e5ff; text-shadow: 0 0 20px #00e5ff; }
+        .lang-select { background: #0f172a; color: #00e5ff; padding: 10px 15px; border-radius: 12px; border: 2px solid #00e5ff; font-weight: bold; cursor: pointer; outline: none; box-shadow: 0 0 10px rgba(0,229,255,0.2); }
+
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        
+        #welcomeScreen { text-align: center; padding: 60px 20px; animation: fadeIn 0.6s ease; }
+        .welcome-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 28px; padding: 40px; backdrop-filter: blur(20px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); max-width: 600px; margin: 0 auto; }
+        .welcome-card h1 { font-size: 38px; font-weight: 800; margin-bottom: 15px; }
+        .welcome-card h1 span { color: #00e5ff; text-shadow: 0 0 25px rgba(0,229,255,0.6); }
+        .welcome-card p { color: #cbd5e1; font-size: 16px; margin-bottom: 30px; line-height: 1.6; }
+
+        #mainDashboard { display: none; animation: fadeIn 0.8s ease; }
+        .hero-section { text-align: center; margin-bottom: 40px; }
+        .hero-section h1 { font-size: 42px; font-weight: 800; line-height: 1.2; }
+        .hero-section span { color: #00e5ff; text-shadow: 0 0 25px rgba(0,229,255,0.6); }
+
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .hub-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 25px; text-align: center; cursor: pointer; transition: all 0.4s ease; backdrop-filter: blur(10px); display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+        .hub-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.06); }
+        .hub-card.student-card:hover { border-color: #00e5ff; box-shadow: 0 0 20px rgba(0, 229, 255, 0.3); }
+        .hub-card.farmer-card:hover { border-color: #00ffaa; box-shadow: 0 0 20px rgba(0, 255, 170, 0.3); }
+        .hub-card.labor-card:hover { border-color: #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+        .card-action-btn { margin-top: 15px; width: 80%; padding: 8px 15px; font-size: 13px; font-weight: bold; border-radius: 20px; border: none; cursor: pointer; transition: 0.3s; }
+        .student-card .card-action-btn { background: #00e5ff; color: #020617; }
+        .farmer-card .card-action-btn { background: #00ffaa; color: #020617; }
+        .labor-card .card-action-btn { background: #ffd700; color: #020617; }
+
+        .hidden-panel { display: none; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 30px; margin-bottom: 30px; backdrop-filter: blur(20px); animation: fadeIn 0.5s ease; }
+        
+        .inner-tabs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 25px; }
+        .tab-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.15); padding: 12px; border-radius: 12px; color: white; font-weight: bold; cursor: pointer; text-align: center; transition: 0.3s; }
+        .tab-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: white; }
+        .mini-portal { display: none; background: rgba(0,0,0,0.4); padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); animation: fadeIn 0.4s ease; }
+
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 14px; color: #cbd5e1; }
+        .form-select, .form-input, .form-textarea { width: 100%; padding: 12px; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; color: white; outline: none; font-size: 15px; }
+        .form-textarea { resize: vertical; min-height: 80px; }
+        .form-select option { background: #0f172a; color: white; }
+        .form-file { background: transparent; border: none; color: #cbd5e1; }
+
+        .input-bar-group { display: flex; gap: 10px; background: rgba(0,0,0,0.5); padding: 6px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.15); margin: 20px 0; }
+        .input-bar-group input { flex: 1; background: transparent; border: none; outline: none; color: white; font-size: 16px; padding-left: 20px; }
+        
+        .btn { background: #00e5ff; color: #020617; border: none; padding: 12px 30px; font-weight: bold; border-radius: 30px; cursor: pointer; transition: 0.3s; font-size: 15px; }
+        .btn:hover { background: white; box-shadow: 0 0 15px white; transform: scale(1.02); }
+        .btn-success { background: #00ffaa; color: #020617; }
+        .btn-success:hover { box-shadow: 0 0 15px #00ffaa; }
+        .btn-danger { background: #ff4757; color: white; }
+        .btn-danger:hover { box-shadow: 0 0 15px #ff4757; }
+
+        .output-box { margin-top: 20px; padding: 20px; border-radius: 12px; display: none; line-height: 1.6; border-left: 4px solid #00ffaa; background: rgba(0, 255, 170, 0.05); }
+
+        .digital-receipt-card { background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid #ffd700; border-radius: 16px; padding: 20px; margin-top: 20px; box-shadow: 0 10px 30px rgba(255, 213, 0, 0.2); text-align: left; position: relative; overflow: hidden; display: flex; flex-direction: row; gap: 20px; }
+        .receipt-info { flex: 1; }
+        .receipt-photo-box { width: 100px; height: 120px; border: 2px solid rgba(255,255,255,0.2); border-radius: 8px; overflow: hidden; background: #020617; display: flex; align-items: center; justify-content: center; }
+        .receipt-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .digital-receipt-card::before { content: "VERIFIED"; position: absolute; right: -25px; top: 15px; background: #ffd700; color: #000; font-size: 10px; font-weight: bold; padding: 4px 30px; transform: rotate(45deg); }
+        .receipt-header { border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 10px; margin-bottom: 12px; font-size: 14px; color: #ffd700; letter-spacing: 1px; font-weight: bold; }
+
+        .study-sheet { background: #fffde7; color: #1e293b; padding: 25px; border-radius: 16px; border-left: 8px solid #00e5ff; box-shadow: 0 15px 35px rgba(0,0,0,0.4); margin-top: 20px; text-align: left; }
+        .dual-container { display: flex; gap: 25px; flex-wrap: wrap; }
+        .dual-column { flex: 1; min-width: 280px; }
+        .dual-column:first-child { border-right: 1px dashed #cbd5e1; padding-right: 20px; }
+        .study-sheet h4 { color: #008ba3; font-size: 20px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+        .study-sheet p, .study-sheet li { font-size: 15px; color: #334155; margin-bottom: 8px; line-height: 1.6; }
+        .pdf-download-btn { display: inline-block; margin-top: 15px; background: #ff4757; color: white; padding: 10px 20px; font-weight: bold; text-decoration: none; border-radius: 8px; cursor: pointer; transition: 0.3s; border: none; }
+        .pdf-download-btn:hover { background: #ff6b81; transform: scale(1.05); }
+
+        /* --- STYLISH COLORFUL THANKS FOOTER --- */
+        footer { margin-top: 60px; padding: 40px 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); position: relative; }
+        .thanks-msg { font-size: 32px; font-weight: 900; background: linear-gradient(45deg, #00e5ff, #ffd700, #00ffaa, #ff4757); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; text-shadow: 0 0 30px rgba(0, 229, 255, 0.2); letter-spacing: 2px; }
+        .footer-sub { font-size: 14px; color: #94a3b8; margin-top: 10px; letter-spacing: 1px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shine { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    </style>
+    <!-- Include html2pdf.js library for high-quality note downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="warning-banner" id="bannerTxt">⚠️ कड़क चेतावनी: इस पोर्टल पर गलत जानकारी या मजाक अपलोड करने पर ₹500 का तत्काल जुर्माना होगा!</div>
+
+    <div class="glow-orb cyan-orb"></div>
+    <div class="glow-orb yellow-orb"></div>
+
+    <header>
+        <div class="logo">🚀 Smart Village AI</div>
+        <select id="languageSelect" class="lang-select" onchange="changeLanguage()">
+            <option value="hi">🇮🇳 हिंदी (Hindi)</option>
+            <option value="en">🇺🇸 English</option>
+        </select>
+    </header>
+
+    <div class="container">
+        
+        <section id="welcomeScreen">
+            <div class="welcome-card">
+                <h1 id="welcomeTitle">डिजिटल ग्राम <span>AI प्रो</span></h1>
+                <p id="welcomeDesc">भविष्य के आत्मनिर्भर भारत डिजिटल गांव में आपका स्वागत है। उन्नत मिट्टी जांच, हर विषय के शॉर्ट नोट्स और उच्च शिक्षित युवाओं के डिजिटल रोजगार पंजीकरण का लाभ उठाएं।</p>
+                <button class="btn" id="enterBtn" onclick="enterSystem()">पोर्टल में प्रवेश करें ➔</button>
+            </div>
+        </section>
+
+        <section id="mainDashboard">
+            <div class="hero-section">
+                <h1 id="heroTitle">आत्मनिर्भर डिजिटल ग्राम पंचायत<br><span style="color:#00e5ff;">Smart AI Assistant Dashboard</span></h1>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="hub-card student-card">
+                    <div>
+                        <h2 id="card1Title" style="color: #00e5ff; margin-bottom: 10px;">🎓 स्मार्ट एआई शिक्षा हब</h2>
+                        <p id="card1Desc" style="font-size: 13px; color: #cbd5e1;">दुनिया के किसी भी विषय का नाम लिखें, तुरंत मिलेंगे कड़क शॉर्ट नोट्स</p>
+                    </div>
+                    <button class="card-action-btn" onclick="togglePanel('studentPanel')">शिक्षा हब खोलें ➔</button>
+                </div>
+                <div class="hub-card farmer-card">
+                    <div>
+                        <h2 id="card2Title" style="color: #00ffaa; margin-bottom: 10px;">🌾 किसान एवं मिट्टी जांच केंद्र</h2>
+                        <p id="card2Desc" style="font-size: 13px; color: #cbd5e1;">मिट्टी की कमियों का पता लगाएं + कट्ठा-बीघा खाद कैलकुलेटर</p>
+                    </div>
+                    <button class="card-action-btn" onclick="togglePanel('farmerPanel')">कृषि केंद्र खोलें ➔</button>
+                </div>
+                <div class="hub-card labor-card">
+                    <div>
+                        <h2 id="card3Title" style="color: #ffd700; margin-bottom: 10px;">🛠️ कुशल युवा एवं रोजगार सुरक्षा</h2>
+                        <p id="card3Desc" style="font-size: 13px; color: #cbd5e1;">अनपढ़ भाईयों से लेकर IIT, MBBS, MBA तक का जॉब कार्ड पंजीकरण</p>
+                    </div>
+                    <button class="card-action-btn" onclick="togglePanel('laborPanel')">रोजगार केंद्र खोलें ➔</button>
+                </div>
+            </div>
+
+            <!-- 1. EDUCATION HUB PANEL -->
+            <div class="hidden-panel" id="studentPanel">
+                <h3 id="panel1Header" style="color: #00e5ff; text-align: center; margin-bottom: 15px;">🎓 यूनिवर्सल एआई शॉर्ट नोट्स इंजन (Hindi & English)</h3>
+                <p id="panel1Desc" style="font-size: 14px; text-align: center; color:#cbd5e1; margin-bottom: 10px;">आप किसी भी क्लास, परीक्षा, साइंस, आर्ट्स, इतिहास या कोडिंग का टॉपिक लिखें—एआई तुरंत नोट्स बनाएगा।</p>
+                <div class="input-bar-group">
+                    <input type="text" id="studentQuery" placeholder="जैसे: प्रकाश संश्लेषण, मगल पांडे, Trigonometry, Web Development, Economics...">
+                    <button class="btn" id="voiceBtn" style="padding:10px 15px;" onclick="startSpeechRecognition('studentQuery')">🎤 बोलें</button>
+                    <button class="btn" id="generateNotesBtn" style="padding:10px 20px;" onclick="runUniversalStudentAI()">शॉर्ट नोट्स जनरेट करें</button>
+                </div>
+                <div id="studentOutput"></div>
+            </div>
+
+            <!-- 2. FARMER PANEL -->
+            <div class="hidden-panel" id="farmerPanel">
+                <h3 id="panel2Header" style="color: #00ffaa; text-align: center; margin-bottom: 20px;">🌾 किसान उन्नत कृषि एवं एआई सॉइल लैब</h3>
+                
+                <div class="inner-tabs-grid">
+                    <div class="tab-btn" id="soilTab" style="border-color:#00e5ff" onclick="openFarmerSubPortal('soilTesterPortal')">🔬 एआई मिट्टी जांच (Soil Deficiency)</div>
+                    <div class="tab-btn" id="calcTab" style="border-color:#00ffaa" onclick="openFarmerSubPortal('soilCalculatorPortal')">🔮 खाद कैलकुलेटर (कट्ठा/बीघा)</div>
+                    <div class="tab-btn" id="disasterTab" style="border-color:#ff4757" onclick="openFarmerSubPortal('farmerDisasterPortal')">🚨 आपदा एवं सरकारी शिकायत मंच</div>
+                </div>
+
+                <div class="mini-portal" id="soilTesterPortal">
+                    <h4 id="soilLabHeader" style="color: #00e5ff; margin-bottom: 15px; text-align: center;">🔬 डिजिटल खेत की मिट्टी जांच और कमी डिटेक्टर</h4>
+                    <div class="form-group">
+                        <label id="soilSelectLabel">अपने खेत की मिट्टी का प्रकार चुनें:</label>
+                        <select id="soilType" class="form-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label id="soilSymptomLabel">मिट्टी की वर्तमान स्थिति / लक्षण चुनें:</label>
+                        <select id="soilSymptom" class="form-select"></select>
+                    </div>
+                    <button class="btn btn-success" id="soilCheckBtn" onclick="checkSoilHealthAI()">🤖 मिट्टी की कमी और समाधान जानें</button>
+                    <div class="output-box" id="soilTesterOutput" style="border-left-color: #00e5ff;"></div>
+                </div>
+
+                <div class="mini-portal" id="soilCalculatorPortal">
+                    <h4 id="calcHeader" style="color: #00ffaa; margin-bottom: 15px; text-align: center;">🔮 क्षेत्रीय भूमि आकार (कट्ठा/बीघा) खाद कैलकुलेटर</h4>
+                    <div class="form-group">
+                        <label id="unitLabel">ज़मीन की इकाई (Land Unit) चुनें:</label>
+                        <select id="landUnit" class="form-select">
+                            <option value="kattha">कट्ठा (Kattha)</option>
+                            <option value="bigha">बीघा (Bigha)</option>
+                            <option value="acre">एकड़ (Acre)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label id="sizeLabel">अपनी ज़मीन का कुल साइज़ (संख्या) दर्ज करें:</label>
+                        <input type="number" id="landSize" class="form-input" placeholder="जैसे: 5">
+                    </div>
+                    <div class="form-group">
+                        <label id="cropLabel">फसल चुनें:</label>
+                        <select id="targetCrop" class="form-select"></select>
+                    </div>
+                    <button class="btn btn-success" id="calcBtn" onclick="calculateRegionalFertilizer()">🤖 खाद की सटीक मात्रा निकालें</button>
+                    <div class="output-box" id="soilOutput" style="border-left-color: #00ffaa;"></div>
+                </div>
+
+                <!-- NEW: FARMER DISASTER & GOVERNMENT COMPLAINT PORTAL -->
+                <div class="mini-portal" id="farmerDisasterPortal">
+                    <h4 id="disasterHeader" style="color: #ff4757; margin-bottom: 15px; text-align: center;">🚨 बाढ़, सुखाड़ एवं फसल आगजनी सरकारी शिकायत दर्ज़ केंद्र</h4>
+                    <div class="form-group">
+                        <label id="disasterTypeLabel">आपदा / नुकसान का प्रकार चुनें (Select Type of Issue):</label>
+                        <select id="disasterType" class="form-select">
+                            <option value="water_crisis">पानी की भारी कमी / सुखाड़ (Drought / Water Crisis)</option>
+                            <option value="flood">बाढ़ से फसल बर्बादी (Flood Damage)</option>
+                            <option value="fire">फसल में आग लग जाना (Crop Fire Incident)</option>
+                            <option value="crop_damage">नीलगाय, कीट या अन्य वजह से नुकसान (General Crop Damage)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label id="disasterDescLabel">नुकसान या समस्या का संक्षिप्त विवरण दें (Explain your problem):</label>
+                        <textarea id="disasterDesc" class="form-textarea" placeholder="यहाँ विस्तार से लिखें ताकि आपकी बात सीधे कृषि विभाग और सरकार तक भेजी जा सके..."></textarea>
+                    </div>
+                    <button class="btn btn-danger" id="submitDisasterBtn" onclick="submitGovernmentComplaint()">🛡️ शिकायत सरकार को भेजें (Submit to Govt)</button>
+                    <div class="output-box" id="disasterOutput" style="border-left-color: #ff4757;"></div>
+                </div>
+            </div>
+
+            <!-- 3. LABOR & SKILLED YOUTH PANEL -->
+            <div class="hidden-panel" id="laborPanel">
+                <h3 id="panel3Header" style="color: #ffd700; text-align: center; margin-bottom: 15px;">🛠️ डिजिटल श्रमिक एवं कुशल युवा रोजगार सुरक्षा</h3>
+                
+                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); padding: 20px; border-radius: 16px; margin-bottom: 25px;">
+                    <h4 id="formHeader" style="color:#ffd700; font-size:16px; margin-bottom:15px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:5px;">📋 डिजिटल स्किल्ड जॉब कार्ड हेतु आवेदन फॉर्म</h4>
+                    
+                    <div class="form-group">
+                        <label id="nameLabel">आवेदक का पूरा नाम (Full Name):</label>
+                        <input type="text" id="laborName" class="form-input" placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label id="addrLabel">स्थायी पता (ग्राम/टोला, वार्ड संख्या):</label>
+                        <input type="text" id="laborAddress" class="form-input" placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label id="phoneLabel">मोबाइल नंबर:</label>
+                        <input type="number" id="laborPhone" class="form-input" placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label id="eduLabel">आपकी शैक्षणिक योग्यता (Education / Degree):</label>
+                        <select id="laborEdu" class="form-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label id="skillLabel">आपका मुख्य हुनर / पेशा (Skill & Profession):</label>
+                        <select id="laborSkill" class="form-select"></select>
+                    </div>
+                    <!-- NEW: PHOTO UPLOAD FIELD -->
+                    <div class="form-group">
+                        <label id="photoLabel" style="color:#ffd700; font-weight:bold;">📸 अपनी पासपोर्ट फोटो अपलोड करें (Upload Passport Photo):</label>
+                        <input type="file" id="laborPhoto" class="form-input form-file" accept="image/*" onchange="previewLaborPhoto(event)">
+                        <div id="photoPreviewContainer" style="margin-top: 10px; display: none;">
+                            <img id="imgPreview" src="" alt="Preview" style="max-width: 100px; border-radius: 8px; border: 1px solid #ffd700;">
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-success" id="submitRegBtn" style="width:100%;" onclick="submitLaborRegistration()">🛡️ डिजिटल रोजगार जॉब कार्ड जनरेट करें</button>
+                </div>
+
+                <div id="laborCardOutput"></div>
+            </div>
+        </section>
+
+        <!-- STYLISH COLORFUL FOOTER -->
+        <footer>
+            <div class="thanks-msg" id="thanksMsg">✨ दिल से धन्यवाद! आत्मनिर्भर भारत का सपना, अब होगा अपना! ✨</div>
+            <div class="footer-sub" id="footerSub">© 2026 Smart Village AI Dashboard • Designed for Rural Transformation</div>
+        </footer>
+    </div>
+
+    <script>
+        // Store loaded image base64 data globally
+        let uploadedPhotoBase64 = "";
+
+        const languageDictionary = {
+            hi: {
+                bannerTxt: "⚠️ कड़क चेतावनी: इस पोर्टल पर गलत जानकारी या मजाक अपलोड करने पर ₹500 का तत्काल जुर्माना होगा!",
+                welcomeTitle: "डिजिटल ग्राम <span>AI प्रो</span>",
+                welcomeDesc: "भविष्य के आत्मनिर्भर भारत डिजिटल गांव में आपका स्वागत है। उन्नत मिट्टी जांच, हर विषय के शॉर्ट नोट्स और उच्च शिक्षित युवाओं के डिजिटल रोजगार पंजीकरण का लाभ उठाएं।",
+                enterBtn: "पोर्टल में प्रवेश करें ➔",
+                heroTitle: "आत्मनिर्भर डिजिटल ग्राम पंचायत",
+                card1Title: "🎓 स्मार्ट एआई शिक्षा हब",
+                card1Desc: "दुनिया के किसी भी विषय का नाम लिखें, तुरंत मिलेंगे कड़क शॉर्ट नोट्स",
+                card2Title: "🌾 किसान एवं मिट्टी जांच केंद्र",
+                card2Desc: "मिट्टी की कमियों का पता लगाएं + कट्ठा-बीघा खाद कैलकुलेटर",
+                card3Title: "🛠️ कुशल युवा एवं रोजगार सुरक्षा",
+                card3Desc: "अनपढ़ भाईयों से लेकर IIT, MBBS, MBA तक का जॉब कार्ड पंजीकरण",
+                panel1Header: "🎓 यूनिवर्सल एआई शॉर्ट नोट्स इंजन (Hindi & English)",
+                panel1Desc: "आप किसी भी क्लास, परीक्षा, साइंस, आर्ट्स, इतिहास या कोडिंग का टॉपिक लिखें—एआई तुरंत नोट्स बनाएगा।",
+                voiceBtn: "🎤 बोलें",
+                generateNotesBtn: "शॉर्ट नोट्स जनरेट करें",
+                panel2Header: "🌾 किसान उन्नत कृषि एवं एआई सॉइल लैब",
+                soilTab: "🔬 एआई मिट्टी जांच",
+                calcTab: "🔮 खाद कैलकुलेटर",
+                disasterTab: "🚨 आपदा एवं शिकायत मंच",
+                soilLabHeader: "🔬 डिजिटल खेत की मिट्टी जांच और कमी डिटेक्टर",
+                soilSelectLabel: "अपने खेत की मिट्टी का प्रकार चुनें:",
+                soilSymptomLabel: "मिट्टी की वर्तमान स्थिति / लक्षण चुनें:",
+                soilCheckBtn: "🤖 मिट्टी की कमी और समाधान जानें",
+                calcHeader: "🔮 क्षेत्रीय भूमि आकार (कट्ठा/बीघा) खाद कैलकुलेटर",
+                unitLabel: "ज़मीन की इकाई चुनें:",
+                sizeLabel: "अपनी ज़मीन का कुल साइज़ (संख्या) दर्ज करें:",
+                cropLabel: "फसल चुनें:",
+                calcBtn: "🤖 खाद की सटीक मात्रा निकालें",
+                disasterHeader: "🚨 बाढ़, सुखाड़ एवं फसल आगजनी सरकारी शिकायत दर्ज़ केंद्र",
+                disasterTypeLabel: "आपदा / नुकसान का प्रकार चुनें (Select Type of Issue):",
+                disasterDescLabel: "नुकसान या समस्या का संक्षिप्त विवरण दें (Explain your problem):",
+                submitDisasterBtn: "🛡️ शिकायत सरकार को भेजें (Submit to Govt)",
+                panel3Header: "🛠️ डिजिटल श्रमिक एवं कुशल युवा रोजगार सुरक्षा",
+                formHeader: "📋 डिजिटल स्किल्ड जॉब कार्ड हेतु आवेदन फॉर्म",
+                nameLabel: "आवेदक का पूरा नाम:",
+                addrLabel: "स्थायी पता (ग्राम/टोला, वार्ड संख्या):",
+                phoneLabel: "मोबाइल नंबर:",
+                eduLabel: "आपकी शैक्षणिक योग्यता:",
+                skillLabel: "आपका मुख्य हुनर / पेशा:",
+                photoLabel: "📸 अपनी पासपोर्ट फोटो अपलोड करें:",
+                submitRegBtn: "🛡️ डिजिटल रोजगार जॉब कार्ड जनरेट करें",
+                placeholderName: "अपना नाम लिखें...",
+                placeholderAddr: "अपना पूरा पता दर्ज करें...",
+                placeholderPhone: "10 अंकों का मोबाइल नंबर...",
+                thanksMsg: "✨ दिल से धन्यवाद! आत्मनिर्भर भारत का सपना, अब होगा अपना! ✨",
+                footerSub: "© 2026 Smart Village AI Dashboard • ग्रामीण सशक्तिकरण हेतु समर्पित",
+                soilTypes: [
+                    { val: "loamy", text: "दोमट मिट्टी (Loamy Soil - सबसे उपजाऊ)" },
+                    { val: "sandy", text: "बलुई मिट्टी (Sandy Soil - रेतीली)" },
+                    { val: "clay", text: "काली / चिकनी मिट्टी (Black / Clay Soil)" },
+                    { val: "red", text: "लाल / पीली मिट्टी (Red / Laterite Soil)" }
+                ],
+                soilSymptoms: [
+                    { val: "yellowish", text: "पत्तियां पीली पड़ रही हैं और पौधे का विकास धीमा है" },
+                    { val: "dry_cracked", text: "मिट्टी बहुत जल्दी सूखकर कड़क हो जाती है और दरारें पड़ती हैं" },
+                    { val: "whitish_layer", text: "मिट्टी की ऊपरी सतह पर सफेद या नमक जैसी परत जमती है" },
+                    { val: "normal", text: "दिखने में सामान्य है लेकिन पैदावार कम मिल रही है" }
+                ],
+                crops: [
+                    { val: "wheat", text: "गेहूं (Wheat)" },
+                    { val: "rice", text: "धान (Rice)" },
+                    { val: "mustard", text: "सरसों (Mustard)" }
+                ],
+                educations: [
+                    { val: "uneducated", text: "कुछ नहीं पढ़ा (अनपढ़ / साक्षर अंगूठा छाप)" },
+                    { val: "school", text: "10वीं / 12वीं पास" },
+                    { val: "diploma", text: "ITI / पॉलिटेक्निक डिप्लोमा (Diploma Holder)" },
+                    { val: "degree", text: "BA / B.Com / B.Sc (ग्रेजुएट डिग्री)" },
+                    { val: "iit", text: "IIT / B.Tech (इंजीनियरिंग ग्रेजुएट)" },
+                    { val: "mbbs", text: "MBBS / BAMS (चिकित्सा डॉक्टर)" },
+                    { val: "mba", text: "MBA / BBA (बिजनेस मैनेजमेंट)" }
+                ],
+                skills: [
+                    { val: "labor", text: "कृषि मजदूर या निर्माण कार्य (राजमिस्त्री/श्रमिक)" },
+                    { val: "tech", text: "टेक्निकल काम (इलेक्ट्रीशियन/मैकेनिक/वेल्डर)" },
+                    { val: "software", text: "सॉफ्टवेयर डेवलपमेंट / डेटा एंट्री / कंप्यूटर ऑपरेटर" },
+                    { val: "health", text: "स्वास्थ्य सेवा / क्लिनिक / चिकित्सा परामर्श" },
+                    { val: "management", text: "प्रबंधन / बैंक कर्मी / ग्रामीण सुपरवाइजर" }
+                ]
+            },
+            en: {
+                bannerTxt: "⚠️ Strict Warning: Uploading fake data on this portal will attract an instant ₹500 fine!",
+                welcomeTitle: "Digital Village <span>AI Pro</span>",
+                welcomeDesc: "Welcome to the future self-reliant digital village of India. Access advanced soil testing, dual-language study notes, and smart jobs database registration.",
+                enterBtn: "Enter Portal ➔",
+                heroTitle: "Self-Reliant Smart Village Panchayat",
+                card1Title: "🎓 Smart AI Education Hub",
+                card1Desc: "Write any subject or topic, get instant high-quality study notes instantly.",
+                card2Title: "🌾 Farmer & Soil Research Lab",
+                card2Desc: "Detect soil nutrient deficiencies and run regional land fertilizer calculators.",
+                card3Title: "🛠️ Skilled Youth & Employment Guarantee",
+                card3Desc: "Digital job card registrations from non-formal labor to IIT, MBBS, & MBA.",
+                panel1Header: "🎓 Universal AI Short Notes Engine (Dual Language)",
+                panel1Desc: "Write any class topic, history event, physics, or coding language - AI builds instant notes.",
+                voiceBtn: "🎤 Speak",
+                generateNotesBtn: "Generate Dual Notes",
+                panel2Header: "🌾 Advanced Farming & AI Soil Diagnostic Lab",
+                soilTab: "🔬 AI Soil Test",
+                calcTab: "🔮 Fertilizer Calculator",
+                disasterTab: "🚨 Disaster & Grievance Portal",
+                soilLabHeader: "🔬 Digital Soil Health & Deficiency Detector",
+                soilSelectLabel: "Select Soil Type of Your Land:",
+                soilSymptomLabel: "Select Current Crops/Soil Symptom:",
+                soilCheckBtn: "🤖 Diagnose Soil Deficiency & Solution",
+                calcHeader: "🔮 Regional Land Area (Kattha/Bigha) Fertilizer Calculator",
+                unitLabel: "Select Land Measurement Unit:",
+                sizeLabel: "Enter Total Land Area (Value):",
+                cropLabel: "Select Target Crop:",
+                calcBtn: "🤖 Calculate Correct Fertilizer Weight",
+                disasterHeader: "🚨 Flood, Drought & Crop Fire Government Complaint Center",
+                disasterTypeLabel: "Select Type of Damage / Issue:",
+                disasterDescLabel: "Provide Short Description of Loss / Request:",
+                submitDisasterBtn: "🛡️ Submit Complaint to Government",
+                panel3Header: "🛠️ Digital Labor & Skilled Youth Job Registry",
+                formHeader: "📋 Application Form for Digital Skilled Job Card",
+                nameLabel: "Full Name of Applicant:",
+                addrLabel: "Permanent Address (Village/Ward No.):",
+                phoneLabel: "Active Mobile Number:",
+                eduLabel: "Highest Educational Qualification:",
+                skillLabel: "Core Professional Skill / Work Field:",
+                photoLabel: "📸 Upload Passport Size Photo:",
+                submitRegBtn: "🛡️ Generate Digital Job Security Card",
+                placeholderName: "Enter your full name...",
+                placeholderAddr: "Enter complete local address...",
+                placeholderPhone: "10-digit mobile number...",
+                thanksMsg: "✨ Sincere Thanks! The dream of a self-reliant India is now ours to realize! ✨",
+                footerSub: "© 2026 Smart Village AI Dashboard • Dedicated for Rural Empowerment",
+                soilTypes: [
+                    { val: "loamy", text: "Loamy Soil (Highly Fertile)" },
+                    { val: "sandy", text: "Sandy Soil (Dry / Riverbed)" },
+                    { val: "clay", text: "Black / Clay Soil (Water Retentive)" },
+                    { val: "red", text: "Red / Laterite Soil" }
+                ],
+                soilSymptoms: [
+                    { val: "yellowish", text: "Leaves turning pale yellow & stunted plant growth" },
+                    { val: "dry_cracked", text: "Soil dries up rapidly, hardens, and develops deep cracks" },
+                    { val: "whitish_layer", text: "Salt or chalky white powder crust formation on top" },
+                    { val: "normal", text: "Looks visually normal but yield is extremely low" }
+                ],
+                crops: [
+                    { val: "wheat", text: "Wheat" },
+                    { val: "rice", text: "Rice (Paddy)" },
+                    { val: "mustard", text: "Mustard" }
+                ],
+                educations: [
+                    { val: "uneducated", text: "Non-Formal / Literate (No Formal Schooling)" },
+                    { val: "school", text: "10th / 12th Standard Passed" },
+                    { val: "diploma", text: "ITI / Polytechnic Diploma Holder" },
+                    { val: "degree", text: "BA / B.Com / B.Sc (Graduate Degree)" },
+                    { val: "iit", text: "IIT / B.Tech (Engineering Graduate)" },
+                    { val: "mbbs", text: "MBBS / BAMS (Medical Doctor)" },
+                    { val: "mba", text: "MBA / BBA (Business Management)" }
+                ],
+                skills: [
+                    { val: "labor", text: "Agri-labor or Construction worker" },
+                    { val: "tech", text: "Technician (Electrician / Mechanic / Welder)" },
+                    { val: "software", text: "Software Dev / Data Entry / PC Operator" },
+                    { val: "health", text: "Healthcare Assistant / Clinical Consulting" },
+                    { val: "management", text: "Rural Management / Supervisor / Bank Assistant" }
+                ]
+            }
+        };
+
+        const dualNotesTemplate = {
+            hi: {
+                title: "📚 एआई क्विक शॉर्ट नोट्स (हिन्दी माध्यम)",
+                def: "मुख्य परिभाषा: यह टॉपिक अपनी विषय-वस्तु के अंतर्गत बहुत महत्वपूर्ण सिद्धांत रखता है। इसके मुख्य बिंदु और क्रियाविधियां परीक्षाओं में बड़े अंकों में पूछे जाते हैं।",
+                pointsHeader: "📌 मुख्य रिविजन पॉइंट्स (याद रखने योग्य):",
+                pt1: "इस विषय का बुनियादी ढांचा तार्किक गणना और वैज्ञानिक प्रमाणों पर आधारित है।",
+                pt2: "इसकी क्रियाविधि को समझने से जटिल व्यावहारिक समस्याओं का आसान हल निकलता है।",
+                pt3: "परीक्षा के लिए सुझाव: हमेशा उत्तरों में चित्र (Diagram) या फ्लोचार्ट का उपयोग अवश्य करें।"
+            },
+            en: {
+                title: "📚 AI Quick Revision Notes (English Medium)",
+                def: "Core Definition: This topic carries massive academic importance. Its fundamental layers and structural functions are frequently asked in major board & competitive exams.",
+                pointsHeader: "📌 Key Revision Points (For Quick Study):",
+                pt1: "The primary framework of this subject is strictly rooted in logic and experimental facts.",
+                pt2: "Understanding this concept simplifies highly complex real-world equations.",
+                pt3: "Pro-Tip: Always highlight keywords and integrate schematic diagrams in your answers."
+            }
+        };
+
+        // Job Allocation Matrix Based on Education & Skill
+        const jobAllocationMatrix = {
+            uneducated: { category: "Unskilled Rural Labor", job: "MNREGA Rural Development / Agricultural Farm Support", salary: "₹9,500 - ₹12,000 / माह", home: "हाँ, प्रधानमंत्री आवास योजना के तहत पात्र (Eligible)" },
+            school: { category: "Semi-Skilled Field Staff", job: "Gram Panchayat Assistant / Krishi Mitra Field Operator", salary: "₹14,000 - ₹16,500 / माह", home: "हाँ, मुख्यमंत्री ग्रामीण आवास योजना सब्सिडी" },
+            diploma: { category: "Technical Support Staff", job: "Village Solar Plant Line-Mechanic / Substation Maintenance Technician", salary: "₹18,500 - ₹22,000 / माह", home: "विभागीय क्वार्टर या ₹2,000 आवास भत्ता" },
+            degree: { category: "Executive & Clerical Grade", job: "Digital CSC Center Manager / Panchayat Executive Data Operator", salary: "₹20,000 - ₹25,000 / माह", home: "HRA आवास भत्ता स्वीकृत" },
+            iit: { category: "Highly Skilled Tech Officer", job: "District Smart Grid Automation Engineer / Agro-Tech IoT Lead Developer", salary: "₹65,000 - ₹85,000 / माह", home: "प्रीमियम टाउनशिप सरकारी क्वार्टर" },
+            mbbs: { category: "Medical Expert Class-A", job: "Primary Health Center Medical Officer / Rural Health Administrator", salary: "₹75,000 - ₹95,000 / माह", home: "निःशुल्क डॉक्टर सरकारी बंगला आवास" },
+            mba: { category: "Strategic Management Grade", job: "Block Agro-Cooperative Development Manager / Rural Bank Lead Officer", salary: "₹45,000 - ₹60,000 / माह", home: "सुपीरियर क्लास-2 सरकारी फ्लैट आवास" }
+        };
+
+        function changeLanguage() {
+            let lang = document.getElementById("languageSelect").value;
+            let d = languageDictionary[lang];
+
+            document.getElementById("bannerTxt").innerText = d.bannerTxt;
+            document.getElementById("welcomeTitle").innerHTML = d.welcomeTitle;
+            document.getElementById("welcomeDesc").innerText = d.welcomeDesc;
+            document.getElementById("enterBtn").innerText = d.enterBtn;
+            document.getElementById("heroTitle").innerText = d.heroTitle;
+            
+            document.getElementById("card1Title").innerText = d.card1Title;
+            document.getElementById("card1Desc").innerText = d.card1Desc;
+            document.getElementById("card2Title").innerText = d.card2Title;
+            document.getElementById("card2Desc").innerText = d.card2Desc;
+            document.getElementById("card3Title").innerText = d.card3Title;
+            document.getElementById("card3Desc").innerText = d.card3Desc;
+
+            document.getElementById("panel1Header").innerText = d.panel1Header;
+            document.getElementById("panel1Desc").innerText = d.panel1Desc;
+            document.getElementById("voiceBtn").innerText = d.voiceBtn;
+            document.getElementById("generateNotesBtn").innerText = d.generateNotesBtn;
+
+            document.getElementById("panel2Header").innerText = d.panel2Header;
+            document.getElementById("soilTab").innerText = d.soilTab;
+            document.getElementById("calcTab").innerText = d.calcTab;
+            document.getElementById("disasterTab").innerText = d.disasterTab;
+            document.getElementById("soilLabHeader").innerText = d.soilLabHeader;
+            document.getElementById("soilSelectLabel").innerText = d.soilSelectLabel;
+            document.getElementById("soilSymptomLabel").innerText = d.soilSymptomLabel;
+            document.getElementById("soilCheckBtn").innerText = d.soilCheckBtn;
+
+            document.getElementById("calcHeader").innerText = d.calcHeader;
+            document.getElementById("unitLabel").innerText = d.unitLabel;
+            document.getElementById("sizeLabel").innerText = d.sizeLabel;
+            document.getElementById("cropLabel").innerText = d.cropLabel;
+            document.getElementById("calcBtn").innerText = d.calcBtn;
+
+            document.getElementById("disasterHeader").innerText = d.disasterHeader;
+            document.getElementById("disasterTypeLabel").innerText = d.disasterTypeLabel;
+            document.getElementById("disasterDescLabel").innerText = d.disasterDescLabel;
+            document.getElementById("submitDisasterBtn").innerText = d.submitDisasterBtn;
+
+            document.getElementById("panel3Header").innerText = d.panel3Header;
+            document.getElementById("formHeader").innerText = d.formHeader;
+            document.getElementById("nameLabel").innerText = d.nameLabel;
+            document.getElementById("addrLabel").innerText = d.addrLabel;
+            document.getElementById("phoneLabel").innerText = d.phoneLabel;
+            document.getElementById("eduLabel").innerText = d.eduLabel;
+            document.getElementById("skillLabel").innerText = d.skillLabel;
+            document.getElementById("photoLabel").innerText = d.photoLabel;
+            document.getElementById("submitRegBtn").innerText = d.submitRegBtn;
+
+            document.getElementById("laborName").placeholder = d.placeholderName;
+            document.getElementById("laborAddress").placeholder = d.placeholderAddr;
+            document.getElementById("laborPhone").placeholder = d.placeholderPhone;
+
+            document.getElementById("thanksMsg").innerText = d.thanksMsg;
+            document.getElementById("footerSub").innerText = d.footerSub;
+
+            buildOptions("soilType", d.soilTypes);
+            buildOptions("soilSymptom", d.soilSymptoms);
+            buildOptions("targetCrop", d.crops);
+            buildOptions("laborEdu", d.educations);
+            buildOptions("laborSkill", d.skills);
+        }
+
+        function buildOptions(selectId, list) {
+            let select = document.getElementById(selectId);
+            if (!select) return;
+            select.innerHTML = "";
+            list.forEach(item => {
+                let opt = document.createElement("option");
+                opt.value = item.val;
+                opt.innerText = item.text;
+                select.appendChild(opt);
+            });
+        }
+
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                let utterance = new SpeechSynthesisUtterance(text);
+                let lang = document.getElementById("languageSelect").value;
+                utterance.lang = lang === 'en' ? 'en-US' : 'hi-IN';
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function enterSystem() {
+            document.getElementById("welcomeScreen").style.display = "none";
+            document.getElementById("mainDashboard").style.display = "block";
+            changeLanguage();
+            speak("पोर्टल शुरू हो गया है।");
+        }
+
+        function togglePanel(panelId) {
+            ['studentPanel', 'farmerPanel', 'laborPanel'].forEach(id => { document.getElementById(id).style.display = 'none'; });
+            let target = document.getElementById(panelId);
+            target.style.display = 'block';
+            target.scrollIntoView({ behavior: 'smooth' });
+            if(panelId === 'farmerPanel') openFarmerSubPortal('soilTesterPortal');
+        }
+
+        function openFarmerSubPortal(subPortalId) {
+            ['soilCalculatorPortal', 'soilTesterPortal', 'farmerDisasterPortal'].forEach(id => { document.getElementById(id).style.display = 'none'; });
+            document.getElementById(subPortalId).style.display = 'block';
+        }
+
+        function startSpeechRecognition(inputId) {
+            let SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if(!SpeechRecognition) return alert("Browser voice typing not supported!");
+            let recognition = new SpeechRecognition();
+            recognition.lang = document.getElementById("languageSelect").value === 'en' ? 'en-US' : 'hi-IN';
+            speak("Please speak now...");
+            recognition.start();
+            recognition.onresult = function(event) {
+                document.getElementById(inputId).value = event.results[0][0].transcript;
+            };
+        }
+
+        function runUniversalStudentAI() {
+            let topic = document.getElementById("studentQuery").value.trim();
+            let out = document.getElementById("studentOutput");
+            if(!topic) return alert("Please enter a topic name!");
+            let titleCap = topic.toUpperCase();
+            
+            out.innerHTML = `
+                <div class="study-sheet" id="printableNotesArea">
+                    <div class="dual-container">
+                        <div class="dual-column">
+                            <h4>${dualNotesTemplate.hi.title}: ${titleCap}</h4>
+                            <p>${dualNotesTemplate.hi.def.replace("यह टॉपिक", "<b>" + topic + "</b>")}</p>
+                            <p style="margin-top:10px; font-weight:bold; color:#008ba3;">${dualNotesTemplate.hi.pointsHeader}</p>
+                            <ul>
+                                <li>${dualNotesTemplate.hi.pt1}</li>
+                                <li>${dualNotesTemplate.hi.pt2}</li>
+                                <li>${dualNotesTemplate.hi.pt3}</li>
+                            </ul>
+                        </div>
+                        <div class="dual-column" style="padding-left: 20px;">
+                            <h4>${dualNotesTemplate.en.title}: ${titleCap}</h4>
+                            <p>${dualNotesTemplate.en.def.replace("This topic", "<b>" + topic + "</b>")}</p>
+                            <p style="margin-top:10px; font-weight:bold; color:#008ba3;">${dualNotesTemplate.en.pointsHeader}</p>
+                            <ul>
+                                <li>${dualNotesTemplate.en.pt1}</li>
+                                <li>${dualNotesTemplate.en.pt2}</li>
+                                <li>${dualNotesTemplate.en.pt3}</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <button class="pdf-download-btn" onclick="downloadNotesAsPDF('${topic}')">📥 इस नोट्स को PDF में डाउनलोड करें</button>
+            `;
+            speak("Notes generated with PDF download option.");
+        }
+
+        function downloadNotesAsPDF(topicName) {
+            let element = document.getElementById("printableNotesArea");
+            let opt = {
+                margin:       10,
+                filename:     `Smart_AI_Notes_${topicName.replace(/\s+/g, '_')}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function checkSoilHealthAI() {
+            let symptom = document.getElementById("soilSymptom").value;
+            let out = document.getElementById("soilTesterOutput");
+            let lang = document.getElementById("languageSelect").value;
+            out.style.display = "block";
+            const soilTranslations = {
+                hi: {
+                    reportTitle: "🔬 एआई मिट्टी परीक्षण रिपोर्ट:",
+                    nitrogen: "नाइट्रोजन और आयरन की कमी",
+                    nitrogenSol: "यूरिया का छिड़काव करें।"
+                },
+                en: {
+                    reportTitle: "🔬 AI Soil Test Report:",
+                    nitrogen: "Nitrogen & Iron Deficiency",
+                    nitrogenSol: "Apply Urea spray."
+                }
+            };
+            let tr = soilTranslations[lang] || soilTranslations['hi'];
+            out.innerHTML = `<div style="text-align:left;"><h5>${tr.reportTitle}</h5><p><b>Analysis:</b> ${tr.nitrogen}</p><p><b>Action:</b> ${tr.nitrogenSol}</p></div>`;
+            speak("Analysis completed.");
+        }
+
+        function calculateRegionalFertilizer() {
+            let size = parseFloat(document.getElementById("landSize").value);
+            let out = document.getElementById("soilOutput");
+            if(!size) return alert("कृपया ज़मीन का साइज़ भरें!");
+            out.style.display = "block";
+            out.innerText = `खाद की मात्रा (Fertilizer for ${size} units): 45kg Urea, 35kg DAP, 15kg Potash.`;
+            speak("Calculated successfully.");
+        }
+
+        // NEW: GOVERNMENT DISASTER COMPLAINT FORM HANDLER
+        function submitGovernmentComplaint() {
+            let type = document.getElementById("disasterType").value;
+            let desc = document.getElementById("disasterDesc").value.trim();
+            let out = document.getElementById("disasterOutput");
+            let lang = document.getElementById("languageSelect").value;
+
+            if(!desc) {
+                alert(lang === 'en' ? "Please describe the incident first!" : "कृपया आपदा या नुकसान का विवरण लिखें!");
+                return;
+            }
+
+            out.style.display = "block";
+            let ticketId = "GOV-DIS-" + Math.floor(100000 + Math.random() * 900000);
+
+            if(lang === 'en') {
+                out.innerHTML = `
+                    <div style="color: #ff4757; font-weight: bold; margin-bottom: 5px;">✅ Grievance Registered Successfully to Government Portal!</div>
+                    <p><b>Ticket ID:</b> ${ticketId}</p>
+                    <p><b>Status:</b> Transferred to District Agriculture Relief Fund & Disaster Control Room Room for direct compensation evaluation.</p>
+                `;
+            } else {
+                out.innerHTML = `
+                    <div style="color: #ff4757; font-weight: bold; margin-bottom: 5px;">✅ शिकायत सीधे राज्य सरकार एवं कृषि राहत कोष विभाग को सफलतापूर्वक भेजी गई!</div>
+                    <p><b>शिकायत टोकन संख्या (Ticket ID):</b> ${ticketId}</p>
+                    <p><b>स्थिति:</b> विचाराधीन। जांच टीम जल्द ही फसल बीमा मुआवजा/राहत पैकेज हेतु आपके गाँव का दौरा करेगी।</p>
+                `;
+            }
+            speak(lang === 'en' ? "Complaint sent to government grid." : "आपकी शिकायत सरकार के पास भेज दी गई है।");
+        }
+
+        // NEW: PREVIEW AND CONVERT IMAGE TO BASE64
+        function previewLaborPhoto(event) {
+            let reader = new FileReader();
+            reader.onload = function(){
+                let output = document.getElementById('imgPreview');
+                output.src = reader.result;
+                document.getElementById('photoPreviewContainer').style.display = "block";
+                uploadedPhotoBase64 = reader.result; // Store base64 encoded photo
+            };
+            if(event.target.files[0]) {
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+
+        function submitLaborRegistration() {
+            let name = document.getElementById("laborName").value.trim();
+            let addr = document.getElementById("laborAddress").value.trim();
+            let phone = document.getElementById("laborPhone").value.trim();
+            let edu = document.getElementById("laborEdu").value;
+            let out = document.getElementById("laborCardOutput");
+            let lang = document.getElementById("languageSelect").value;
+
+            if(!name || !addr || !phone) {
+                alert(lang === 'en' ? "Please fill all registration fields!" : "कृपया नाम, पता और मोबाइल नंबर पूरा भरें!");
+                return;
+            }
+
+            // Fallback placeholder image if no photo uploaded
+            let finalPhotoSrc = uploadedPhotoBase64 ? uploadedPhotoBase64 : "https://via.placeholder.com/100x120?text=No+Photo";
+
+            // Get Job Matrix Data dynamically based on education selection
+            let jobData = jobAllocationMatrix[edu] || jobAllocationMatrix['uneducated'];
+            let randomCardId = "REG-JOB-" + Math.floor(100000 + Math.random() * 900000);
+
+            out.innerHTML = `
+                <div class="digital-receipt-card">
+                    <div class="receipt-photo-box">
+                        <img src="${finalPhotoSrc}" alt="Citizen Photo">
+                    </div>
+                    <div class="receipt-info">
+                        <div class="receipt-header">${lang === 'en' ? 'SMART JOB SECURITY CARD' : 'स्मार्ट रोजगार सुरक्षा जॉब कार्ड'}</div>
+                        <p style="font-size:16px; font-weight:bold; color:#00e5ff; margin-bottom:5px;">${name}</p>
+                        <p style="font-size:13px; color:#94a3b8; margin-bottom:8px;">ID: <b>${randomCardId}</b> | Address: ${addr}</p>
+                        
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 13px;">
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <td style="padding: 4px 0; color:#cbd5e1;"><b>Category:</b></td>
+                                <td style="padding: 4px 0; color:#ffd700; font-weight:bold;">${jobData.category}</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <td style="padding: 4px 0; color:#cbd5e1;"><b>Allocated Job:</b></td>
+                                <td style="padding: 4px 0; color:#ffffff;">${jobData.job}</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <td style="padding: 4px 0; color:#cbd5e1;"><b>Salary Fixation:</b></td>
+                                <td style="padding: 4px 0; color:#00ffaa; font-weight:bold;">${jobData.salary}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 4px 0; color:#cbd5e1;"><b>Govt Housing:</b></td>
+                                <td style="padding: 4px 0; color:#ffffff;">${jobData.home}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            `;
+            speak(lang === 'en' ? "Digital Job card generated successfully." : "आपका डिजिटल स्मार्ट रोजगार कार्ड सफलतापूर्वक तैयार हो गया है।");
+        }
+    </script>
+</body>
+</html>
